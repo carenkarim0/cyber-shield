@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cyber Shield is an interactive, beginner-friendly cryptography learning lab.">
+    <title>Cyber Shield | Cryptography Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="intro-screen" id="introScreen" role="dialog" aria-modal="true" aria-label="Welcome to Cyber Shield">
+        <div class="intro-grid"></div>
+        <div class="intro-content">
+            <div class="intro-emblem" aria-hidden="true">
+                <svg viewBox="0 0 100 112" role="presentation">
+                    <path class="intro-shield" d="M50 5 91 21v31c0 25-17 43-41 55C26 95 9 77 9 52V21L50 5Z" />
+                    <path class="intro-lock" d="M38 49v-8a12 12 0 0 1 24 0v8M33 49h34v27H33z" />
+                    <circle class="intro-keyhole" cx="50" cy="61" r="3" />
+                </svg>
+            </div>
+            <p class="intro-kicker">SECURE NETWORK <span>//</span> INITIALIZING</p>
+            <h1>CYBER <span>SHIELD</span></h1>
+            <p class="intro-caption">ENTERING THE CRYPTOGRAPHY LAB</p>
+            <div class="intro-progress"><span></span></div>
+            <button id="skipIntro" class="intro-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+        </div>
+    </div>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-panel">
+                <div class="hero-glow"></div>
+                <nav class="navbar" aria-label="Main navigation">
+                    <a class="logo" href="#home"><span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>CYBER<span class="logo-light">SHIELD</span></span></a>
+                    <div class="nav-links">
+                        <a class="active" href="#home" data-i18n="navHome">Home</a>
+                        <a href="#about" data-i18n="navAbout">About</a>
+                        <a href="#ciphers" data-i18n="navAlgorithms">Algorithms</a>
+                    </div>
+                    <div class="nav-actions">
+                        <label class="language-picker"><span class="sr-only" data-i18n="languageLabel">Language</span><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ar">عربي</option></select></label>
+                        <a class="nav-cta" href="#ciphers"><span class="status-dot"></span><span data-i18n="navCta">Enter the lab</span></a>
+                    </div>
+                </nav>
+
+                <div class="hero-grid">
+                    <div class="hero-content reveal">
+                        <p class="small-title"><span class="status-dot"></span> <span data-i18n="heroKicker">SMARTER SECURITY STARTS HERE</span></p>
+                        <h1 data-i18n-html="heroTitle">Explore the world of <span>cryptography<span class="title-period">.</span></span></h1>
+                        <p class="description" data-i18n="heroDescription">Discover how secret messages, digital keys and secure fingerprints work. Learn the ideas behind cybersecurity through hands-on experiments.</p>
+                        <div class="hero-actions">
+                            <a href="#ciphers" class="main-button"><span data-i18n="heroButton">Explore the lab</span> <span aria-hidden="true">→</span></a>
+                            <a href="#about" class="text-button"><span data-i18n="heroAboutLink">Discover Cyber Shield</span> <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div class="hero-proof"><div class="proof-icons"><span>⌘</span><span>◈</span><span>ϟ</span></div><span data-i18n="heroProof">12 interactive cryptography tools</span><i></i><span class="proof-highlight" data-i18n="heroPrivate">100% in your browser</span></div>
+                    </div>
+
+                    <div class="hero-visual reveal" aria-label="Abstract digital shield illustration">
+                        <div class="data-orbit orbit-one"></div>
+                        <div class="data-orbit orbit-two"></div>
+                        <div class="data-orbit orbit-three"></div>
+                        <div class="data-stream stream-one">01001011&nbsp; 10110100&nbsp; 00101101</div>
+                        <div class="data-stream stream-two">10101001&nbsp; 01001110&nbsp; 11010010</div>
+                        <div class="shield-hologram">
+                            <svg class="shield-svg" viewBox="0 0 360 410" role="img" aria-label="Glowing cyber shield with circuit paths">
+                                <defs>
+                                    <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d63ff" stop-opacity=".27"/><stop offset=".52" stop-color="#142951" stop-opacity=".87"/><stop offset="1" stop-color="#36f0eb" stop-opacity=".18"/></linearGradient>
+                                    <linearGradient id="shieldEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b47bff"/><stop offset=".52" stop-color="#8d8cff"/><stop offset="1" stop-color="#53fff1"/></linearGradient>
+                                    <linearGradient id="lockFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b474ff"/><stop offset="1" stop-color="#57f8ee"/></linearGradient>
+                                    <filter id="shieldGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                                </defs>
+                                <circle class="shield-back-ring" cx="180" cy="188" r="148" />
+                                <circle class="shield-back-ring ring-small" cx="180" cy="188" r="122" />
+                                <path class="shield-fill" d="M180 34 306 82v95c0 87-51 151-126 193C105 328 54 264 54 177V82l126-48Z" />
+                                <path class="shield-edge" d="M180 34 306 82v95c0 87-51 151-126 193C105 328 54 264 54 177V82l126-48Z" />
+                                <path class="shield-inner" d="M180 58 283 97v79c0 70-39 123-103 162-64-39-103-92-103-162V97l103-39Z" />
+                                <g class="circuit-lines">
+                                    <path d="M180 82v54m0 0-45 30m45-30 48 31M102 119l28 17v30m125-45-28 16v30M112 235l38-22v-27m98 49-40-23v-28M180 238v57" />
+                                    <path d="M104 180h33m86 0h34M122 274l28-17m80 17-28-17" />
+                                    <circle cx="180" cy="136" r="4"/><circle cx="130" cy="166" r="4"/><circle cx="228" cy="167" r="4"/>
+                                    <circle cx="137" cy="180" r="3"/><circle cx="223" cy="180" r="3"/><circle cx="150" cy="213" r="4"/><circle cx="209" cy="213" r="4"/>
+                                    <circle cx="180" cy="295" r="4"/><circle cx="122" cy="274" r="3"/><circle cx="238" cy="274" r="3"/>
+                                </g>
+                                <g class="lock-mark" filter="url(#shieldGlow)">
+                                    <path d="M158 177v-12a22 22 0 0 1 44 0v12" />
+                                    <rect x="148" y="176" width="64" height="56" rx="10" />
+                                    <circle cx="180" cy="197" r="5"/><path d="M180 202v11" />
+                                </g>
+                                <path class="shield-scan" d="M83 147h194" />
+                            </svg>
+                        </div>
+                        <div class="float-chip chip-top"><span class="chip-icon">⌑</span><span><b>ENCRYPTION</b><small>AES · RSA · CIPHERS</small></span><i class="status-dot"></i></div>
+                        <div class="float-chip chip-bottom"><span class="chip-icon">#</span><span><b>HASH VERIFIED</b><small>SHA-2 FAMILY</small></span><i class="verified-check">✓</i></div>
+                        <div class="visual-caption"><span>FIG 01</span><span>DEFENSE LAYER / ACTIVE</span></div>
+                    </div>
+                </div>
+                <div class="hero-footer"><span><i class="status-dot"></i> SYSTEM STATUS: READY</span><span>LEARN&nbsp; · &nbsp;EXPERIMENT&nbsp; · &nbsp;DISCOVER</span><a href="#about">SCROLL TO EXPLORE <b>↓</b></a></div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-inner">
+                <div class="about-visual reveal" aria-hidden="true">
+                    <div class="about-grid"></div>
+                    <div class="about-orb orb-large"></div><div class="about-orb orb-small"></div>
+                    <div class="about-shield"><span class="about-shield-lines"></span><b>CS</b><i>SECURE BY DESIGN</i></div>
+                    <div class="about-tile tile-one"><span>01</span><b>PRIVATE KEYS</b><i>••••••••</i></div>
+                    <div class="about-tile tile-two"><span>02</span><b>DATA INTEGRITY</b><i>✓ VERIFIED</i></div>
+                    <div class="about-coordinate">31°14' N&nbsp; / &nbsp;29°57' E</div>
+                </div>
+                <div class="about-copy reveal">
+                    <p class="eyebrow"><span></span> <span data-i18n="aboutEyebrow">ABOUT </span></p>
+                    <h2 data-i18n-html="aboutTitle">Understand the code behind your <em>digital world.</em></h2>
+                    <p class="about-description" data-i18n="aboutDescription"> turns cryptography into something you can see and try. Explore how classic ciphers transform a message, how modern keys protect it, and how a hash can verify it.</p>
+                    <ul class="about-list">
+                        <li><span>✓</span><div><b data-i18n="aboutPoint1">Learn by doing</b><small data-i18n="aboutPoint1Text">Try each algorithm with your own sample text.</small></div></li>
+                        <li><span>✓</span><div><b data-i18n="aboutPoint2">See the difference</b><small data-i18n="aboutPoint2Text">Compare encryption, decryption and one-way hashing.</small></div></li>
+                        <li><span>✓</span><div><b data-i18n="aboutPoint3">Made for curious minds</b><small data-i18n="aboutPoint3Text">Clear explanations make the ideas easier to follow.</small></div></li>
+                    </ul>
+                    <div class="team-block">
+                        <p class="team-kicker" data-i18n="teamKicker">THE TEAM BEHIND THE SHIELD</p>
+                        <h3 data-i18n="teamName"></h3>
+                        <p class="team-description" data-i18n="teamDescription">We are a student team building a friendly website that explains ciphers, encryption and digital safety through simple, interactive examples. Our goal is to make learning cryptography clear, useful and fun for everyone.</p>
+                        <ol class="team-list" aria-label="Cyber Shield team members">
+                            <li>ليلي خالد</li><li>عاليا احمد</li><li>كارين كريم</li><li>مهرائيل فادي</li>
+                        </ol>
+                    </div>
+                    <a class="about-link" href="#ciphers"><span data-i18n="aboutButton">View all algorithms</span> <span>→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="ciphers" class="ciphers-section">
+            <div class="lab-panel">
+                <div class="lab-heading reveal">
+                    <p class="eyebrow"><span></span> <span data-i18n="labEyebrow">THE CYBER SHIELD TOOLKIT</span></p>
+                    <h2><span data-i18n="labTitle">Explore the algorithms</span><span>.</span></h2>
+                    <p data-i18n="labDescription">Choose a module to start experimenting. Each tool has a short explanation and its own controls.</p>
+                </div>
+
+                <div class="cipher-container">
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">↗</div><span class="card-tag">CLASSICAL</span><span class="card-number">01</span></div><h3>Caesar Cipher</h3><p>A fixed shift moves every letter by the same number of places.</p><button type="button" onclick="openCipher('caesar')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">▦</div><span class="card-tag">CLASSICAL</span><span class="card-number">02</span></div><h3>Playfair Cipher</h3><p>Encrypt letter pairs using a 5×5 keyword square.</p><button type="button" onclick="openCipher('playfair')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">⌘</div><span class="card-tag">CLASSICAL</span><span class="card-number">03</span></div><h3>Vigenère Cipher</h3><p>A repeating keyword shifts each letter by a different amount.</p><button type="button" onclick="openCipher('vigenere')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">⟡</div><span class="card-tag">SYMMETRIC</span><span class="card-number">04</span></div><h3>One-Time Pad</h3><p>Combine each letter with a matching random, single-use key.</p><button type="button" onclick="openCipher('otp')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">▦</div><span class="card-tag">MATRIX</span><span class="card-number">05</span></div><h3>Hill Cipher</h3><p>Transform pairs of letters with a 2×2 mathematical key.</p><button type="button" onclick="openCipher('hill')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">⌑</div><span class="card-tag">PUBLIC KEY</span><span class="card-number">06</span></div><h3>RSA</h3><p>Explore public-key encryption with a generated key pair.</p><button type="button" onclick="openCipher('rsa')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">ϟ</div><span class="card-tag">AES-GCM</span><span class="card-number">07</span></div><h3>AES Encryption</h3><p>Encrypt with a password-derived key and built-in integrity check.</p><button type="button" onclick="openCipher('aes')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">⌁</div><span class="card-tag">TRANSPOSITION</span><span class="card-number">08</span></div><h3>Rail Fence</h3><p>Rearrange characters along a zigzag of rails.</p><button type="button" onclick="openCipher('railfence')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">◉</div><span class="card-tag">HISTORICAL</span><span class="card-number">09</span></div><h3>Jefferson Disk</h3><p>Try a one-wheel simulation of the historic cipher cylinder.</p><button type="button" onclick="openCipher('jefferson')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">#</div><span class="card-tag">HASH FAMILY</span><span class="card-number">10</span></div><h3>SHA-2 Family</h3><p>Compare SHA-256, SHA-384 and SHA-512 digest outputs.</p><button type="button" onclick="openCipher('sha2')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">◈</div><span class="card-tag">256-BIT HASH</span><span class="card-number">11</span></div><h3>SHA-256</h3><p>Create a 256-bit fingerprint for any text you enter.</p><button type="button" onclick="openCipher('sha256')">Open module <span>↗</span></button></article>
+                    <article class="cipher-card reveal"><div class="card-top"><div class="cipher-icon">◌</div><span class="card-tag">512-BIT HASH</span><span class="card-number">12</span></div><h3>SHA-512</h3><p>See the longer 512-bit digest from the SHA-2 family.</p><button type="button" onclick="openCipher('sha512')">Open module <span>↗</span></button></article>
+                </div>
+                <div class="lab-bottom"><span><i class="status-dot"></i> <span data-i18n="allReady">ALL MODULES READY</span></span><span>CLASSICAL CIPHERS · MODERN CRYPTO · HASH FUNCTIONS</span></div>
+            </div>
+        </section>
+
+        <section id="toolWorkspace" class="tool-workspace" hidden aria-live="polite"></section>
+    </main>
+
+    <footer><a class="logo footer-logo" href="#home"><span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>CYBER<span class="logo-light">SHIELD</span></span></a><p data-i18n="footerTagline">LEARN · EXPERIMENT · DISCOVER</p><span>© 2026 CYBER SHIELD</span></footer>
+    <script src="script.js"></script>
+</body>
+</html>
